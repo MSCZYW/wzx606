@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- 姓名：王治贤 学号：24002120606 知识库管理页【一级页面】 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波点音乐复刻-知识库管理</title>
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-common.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-kb.css">
+</head>
+<body>
+    <div class="wzx-container">
+        <div class="wzx-header">
+            <h2>知识库管理</h2>
+            <div class="wzx-search-entry" onclick="location.href='index.html'"><span class="iconfont icon-shouye_3"></span>首页</div>
+        </div>
+
+        <!-- 上传区域 -->
+        <div class="wzx-card wzx-upload-card">
+            <h3>上传知识库文档</h3>
+            <div class="wzx-upload-box" id="wzx-upload-box">
+                <input type="file" id="wzx-file-input" accept=".txt,.md" hidden>
+                <div class="wzx-upload-icon iconfont icon-diantai"></div>
+                <p class="wzx-upload-tip">点击选择 .txt / .md 文件（≤5MB）</p>
+                <p class="wzx-upload-file" id="wzx-file-name">未选择文件</p>
+            </div>
+            <button class="wzx-btn wzx-upload-btn" id="wzx-upload-btn">上传并解析</button>
+            <!-- 上传状态展示区 -->
+            <div class="wzx-upload-status wzx-hidden" id="wzx-upload-status"></div>
+        </div>
+
+        <!-- 文档列表 -->
+        <section class="wzx-doc-section">
+            <h3>知识库文档列表（<span id="wzx-doc-count">0</span>）</h3>
+            <div id="wzx-doc-list"></div>
+        </section>
+    </div>
+
+    <script src="js/wzx-common.js"></script>
+    <script src="js/wzx-kb.js"></script>
+</body>
+</html>

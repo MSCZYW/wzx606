@@ -1,0 +1,120 @@
+/* 姓名：王治贤 学号：24002120606 知识库管理页样式 */
+
+/* 上传卡片 */
+.wzx-upload-card .wzx-upload-box {
+    border: 1px dashed #3a3a66;
+    border-radius: 12px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.wzx-upload-card .wzx-upload-box:active {
+    border-color: #6388ff;
+}
+.wzx-upload-icon {
+    font-size: 34px;
+    color: #6388ff;
+    margin-bottom: 6px;
+}
+.wzx-upload-tip {
+    font-size: 13px;
+    color: #9aa0b5;
+}
+.wzx-upload-file {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #88aaff;
+    word-break: break-all;
+}
+.wzx-upload-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+.wzx-upload-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 上传状态展示 */
+.wzx-upload-status {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    background: #1f1f3d;
+}
+.wzx-upload-status.wzx-status-loading {
+    color: #ffd167;
+}
+.wzx-upload-status.wzx-status-success {
+    color: #6fe08c;
+}
+.wzx-upload-status.wzx-status-error {
+    color: #ff7b7b;
+}
+
+/* 文档列表 */
+.wzx-doc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #16162c;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+.wzx-doc-info {
+    flex: 1;
+    min-width: 0;
+}
+.wzx-doc-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+.wzx-doc-meta {
+    font-size: 12px;
+    color: #9aa0b5;
+    line-height: 1.5;
+}
+.wzx-doc-status {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #173322;
+    color: #6fe08c;
+    margin-right: 6px;
+}
+.wzx-doc-delete {
+    flex-shrink: 0;
+    margin-left: 10px;
+    background: none;
+    border: 1px solid #6b3b3b;
+    color: #ff7b7b;
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+}
+.wzx-doc-delete:active {
+    background: #3a2020;
+}
+
+/* 空状态与加载中 */
+.wzx-doc-empty,
+.wzx-doc-loading {
+    text-align: center;
+    color: #9aa0b5;
+    font-size: 13px;
+    padding: 24px 0;
+}
+
+/* 简单自适应：窄屏下缩小字号 */
+@media (max-width: 360px) {
+    .wzx-doc-title { font-size: 14px; }
+    .wzx-doc-meta { font-size: 11px; }
+}

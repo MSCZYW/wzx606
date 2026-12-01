@@ -1,12 +1,12 @@
-// 姓名：王治贤 学号：24002120606 本地数据源
+﻿// 姓名：王治贤 学号：24002120606 本地数据源
 // 不使用 mock 接口，所有数据均为本地资源，直接读取即可
 const wzxData = {
     // 首页推荐歌单
     recommend: [
-        { id: 1, title: '星空夜曲', cover: 'img/cover1.png', author: '歌手A', playCount: '128万' },
-        { id: 2, title: '晚风漫游', cover: 'img/cover2.png', author: '歌手B', playCount: '96万' },
-        { id: 3, title: '深海回响', cover: 'img/cover3.png', author: '歌手C', playCount: '201万' },
-        { id: 4, title: '银河漫游指南', cover: 'img/cover4.png', author: '歌手D', playCount: '75万' }
+        { id: 1, title: '星空夜曲', cover: 'images/cover1.png', author: '歌手A', playCount: '128万' },
+        { id: 2, title: '晚风漫游', cover: 'images/cover2.png', author: '歌手B', playCount: '96万' },
+        { id: 3, title: '深海回响', cover: 'images/cover3.png', author: '歌手C', playCount: '201万' },
+        { id: 4, title: '银河漫游指南', cover: 'images/cover4.png', author: '歌手D', playCount: '75万' }
     ],
     // 栏目首页分类及歌曲
     category: [
@@ -47,7 +47,7 @@ const wzxData = {
     userInfo: {
         uid: 24002120606,
         userName: '王治贤',
-        avatar: 'img/logo.png',
+        avatar: 'images/logo.png',
         favoriteNum: 18,
         historyNum: 32
     }

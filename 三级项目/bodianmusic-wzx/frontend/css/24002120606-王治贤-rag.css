@@ -1,0 +1,160 @@
+/* 姓名：王治贤 学号：24002120606 RAG问答页样式 */
+
+/* 顶部栏 */
+.wzx-chat-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    background: #121224;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222244;
+    z-index: 50;
+}
+.wzx-chat-header h2 {
+    margin: 0;
+}
+.wzx-header-links span {
+    margin-left: 12px;
+    color: #88aaff;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* 提示条 */
+.wzx-chat-tip {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 12px;
+    color: #9aa0b5;
+    background: #0b0b18;
+    padding: 4px 0;
+    z-index: 40;
+}
+
+/* 消息列表 */
+.wzx-chat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 78px 14px 86px;
+    min-height: 100vh;
+}
+.wzx-msg {
+    max-width: 86%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+.wzx-msg-user {
+    align-self: flex-end;
+    background: #3048b0;
+    border-bottom-right-radius: 4px;
+}
+.wzx-msg-ai {
+    align-self: flex-start;
+    background: #16162c;
+    border-bottom-left-radius: 4px;
+}
+.wzx-msg-error {
+    align-self: flex-start;
+    background: #2c1a1a;
+    color: #ff7b7b;
+    border-bottom-left-radius: 4px;
+}
+
+/* 引用来源 */
+.wzx-msg-sources {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #2c2c50;
+    font-size: 12px;
+    color: #9aa0b5;
+}
+.wzx-source-tag {
+    display: inline-block;
+    background: #1f1f3d;
+    color: #88aaff;
+    border-radius: 10px;
+    padding: 2px 8px;
+    margin: 4px 6px 0 0;
+}
+
+/* loading 动画 */
+.wzx-msg-loading .wzx-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6388ff;
+    margin-right: 4px;
+    animation: wzxBlink 1.2s infinite;
+}
+.wzx-msg-loading .wzx-dot:nth-child(2) { animation-delay: 0.2s; }
+.wzx-msg-loading .wzx-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes wzxBlink {
+    0%, 60%, 100% { opacity: 0.25; }
+    30% { opacity: 1; }
+}
+
+/* 输入区 */
+.wzx-chat-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 14px 14px;
+    background: #121224;
+    border-top: 1px solid #222244;
+    z-index: 50;
+}
+.wzx-chat-footer textarea {
+    flex: 1;
+    background: #1f1f3d;
+    border: 1px solid #2c2c50;
+    border-radius: 18px;
+    color: #ffffff;
+    font-size: 14px;
+    padding: 10px 14px;
+    resize: none;
+    max-height: 110px;
+    line-height: 1.5;
+    font-family: inherit;
+}
+.wzx-chat-footer textarea:focus {
+    outline: none;
+    border-color: #6388ff;
+}
+.wzx-chat-footer button {
+    flex-shrink: 0;
+    border-radius: 18px;
+    padding: 10px 16px;
+}
+.wzx-chat-footer button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 简单自适应：窄屏收窄气泡 */
+@media (max-width: 360px) {
+    .wzx-msg { max-width: 92%; font-size: 13px; }
+    .wzx-chat-footer button { padding: 10px 12px; }
+}

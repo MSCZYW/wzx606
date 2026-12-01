@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- 姓名：王治贤 学号：24002120606 RAG知识库问答页【一级页面】 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波点音乐复刻-AI知识问答</title>
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-common.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-rag.css">
+</head>
+<body>
+    <div class="wzx-chat-header">
+        <h2>AI 知识问答</h2>
+        <div class="wzx-header-links">
+            <span onclick="location.href='kb.html'">知识库</span>
+            <span onclick="location.href='index.html'">首页</span>
+        </div>
+    </div>
+
+    <div class="wzx-chat-tip">基于知识库回答，支持连续追问</div>
+
+    <!-- 消息列表 -->
+    <div class="wzx-chat-list" id="wzx-chat-list"></div>
+
+    <!-- 输入区 -->
+    <div class="wzx-chat-footer">
+        <textarea id="wzx-chat-input" rows="1" placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+        <button class="wzx-btn" id="wzx-chat-send">发送</button>
+    </div>
+
+    <script src="js/wzx-common.js"></script>
+    <script src="js/wzx-rag.js"></script>
+</body>
+</html>
