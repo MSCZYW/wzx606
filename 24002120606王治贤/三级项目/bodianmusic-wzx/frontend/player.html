@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- 姓名：王治贤 学号：24002120606 播放页面【私人推荐播放器版式】 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波点音乐复刻-播放器</title>
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-common.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-player.css">
+</head>
+<body>
+    <div class="wzx-container wzx-player-page">
+        <!-- 复刻图片样式：顶栏（歌单图标 + 私人推荐 + VIP待续费 + 搜索） -->
+        <div class="wzx-plr-top">
+            <div class="wzx-plr-top-left" onclick="location.href='mine.html'">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#cfcfcf" stroke-width="2" stroke-linecap="round"><path d="M4 7h12M4 12h16M4 17h9"/></svg>
+                <span>私人推荐</span>
+            </div>
+            <div class="wzx-plr-top-right">
+                <div class="wzx-plr-vip" onclick="alert('VIP 待续费演示')"><span>VIP</span>待续费</div>
+                <div class="wzx-plr-circle" onclick="location.href='search.html'">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#cfcfcf" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 复刻图片样式：大幅专辑封面（侧边竖排歌手名 + 底部专辑条） -->
+        <div class="wzx-plr-cover" id="wzxPlrCover"></div>
+
+        <!-- 歌曲信息：歌名 + 歌手 + 音质徽标 + 歌词行 -->
+        <div class="wzx-plr-info">
+            <div class="wzx-plr-name" id="wzxPlrName">喜剧之王</div>
+            <div class="wzx-plr-singer-row"><span id="wzxPlrSinger">李荣浩</span><span class="wzx-plr-badge">标准</span></div>
+            <div class="wzx-plr-lyric" id="wzxPlrLyric">喜剧之王 - 李荣浩（Ronghao Li）</div>
+        </div>
+
+        <!-- 复刻图片样式：互动操作行（点赞/评论/分享 + 播放列表/更多） -->
+        <div class="wzx-plr-actions">
+            <div class="wzx-plr-act" id="wzxPlrLike">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="#cfcfcf" stroke-width="1.6"/></svg>
+                <span>10.7w</span>
+            </div>
+            <div class="wzx-plr-act" onclick="alert('评论区演示')">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#cfcfcf" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-1 0-2-.1-2.9-.4L4 20l1.2-3.6C3.8 15.1 3 13.4 3 10.6 3 6.4 7 3 12 3z"/></svg>
+                <span>152</span>
+            </div>
+            <div class="wzx-plr-act" onclick="alert('分享演示')">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l7 6-7 6v-4C8 13 5 15 3 18c0-6 4-9.5 11-10z"/></svg>
+                <span>2425</span>
+            </div>
+            <div class="wzx-plr-act-gap"></div>
+            <div class="wzx-plr-act-plain" id="wzxPlrQueue">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#cfcfcf" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M4 11h10M4 16h7"/><circle cx="17" cy="16" r="2.5"/><path d="M19.5 16V8l2 1"/></svg>
+            </div>
+            <div class="wzx-plr-act-plain" onclick="alert('更多操作演示')">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="#cfcfcf"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+            </div>
+        </div>
+
+        <!-- 复刻图片样式：细线进度条（可点击跳转进度） -->
+        <div class="wzx-plr-progress" id="wzxPlrProgress">
+            <div class="wzx-plr-progress-inner" id="wzxPlrProgressInner"></div>
+            <div class="wzx-plr-progress-dot" id="wzxPlrProgressDot"></div>
+        </div>
+
+        <!-- 复刻图片样式：底部控制区（圆形首页 + 播放胶囊 + 定时图标） -->
+        <div class="wzx-plr-controls">
+            <div class="wzx-plr-circle big" onclick="location.href='index.html'">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e6e6e6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+            </div>
+            <div class="wzx-plr-play-pill" id="wzxPlrToggle"></div>
+            <div class="wzx-plr-circle big" onclick="alert('定时关闭演示')">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e6e6e6" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5V12l-2.5 2"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/wzx-common.js"></script>
+    <script src="js/wzx-player.js"></script>
+</body>
+</html>

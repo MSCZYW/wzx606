@@ -1,0 +1,235 @@
+/* 姓名：王治贤 学号：24002120606 播放页样式（复刻图片版式） */
+/* 播放页容器：深灰底色，底部预留控制区高度 */
+.wzx-player-page {
+    background: #262626;
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+/* 顶栏：歌单图标 + 私人推荐 + VIP待续费 + 搜索 */
+.wzx-plr-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+.wzx-plr-top-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 16px;
+    color: #cfcfcf;
+    cursor: pointer;
+}
+.wzx-plr-top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.wzx-plr-vip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #333333;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    color: #e6e6e6;
+    cursor: pointer;
+}
+.wzx-plr-vip span {
+    background: #2ec08a;
+    color: #10241c;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+.wzx-plr-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.wzx-plr-circle:hover {
+    background: #3d3d3d;
+}
+/* 大幅专辑封面：圆角 + 右侧竖排歌手名 + 底部专辑条 */
+.wzx-plr-cover {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+}
+.wzx-plr-cover img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+.wzx-plr-cover-side {
+    position: absolute;
+    top: 18px;
+    right: 10px;
+    writing-mode: vertical-rl;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.wzx-plr-cover-artist {
+    position: absolute;
+    top: 40%;
+    right: 48px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.wzx-plr-cover-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #0d0d0d;
+    padding: 10px 16px;
+    font-size: 12px;
+    color: #e6e6e6;
+}
+.wzx-plr-cover-bar i {
+    flex: 1;
+    height: 1px;
+    background: #e6e6e6;
+    display: block;
+}
+/* 歌曲信息区 */
+.wzx-plr-info {
+    margin-top: 22px;
+}
+.wzx-plr-name {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+.wzx-plr-singer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 15px;
+    color: #b9b9b9;
+}
+.wzx-plr-badge {
+    background: #3d3d3d;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    color: #e6e6e6;
+}
+.wzx-plr-lyric {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 16px;
+    color: #e6e6e6;
+}
+/* 互动操作行：点赞/评论/分享计数 + 播放列表/更多 */
+.wzx-plr-actions {
+    display: flex;
+    align-items: flex-end;
+    gap: 26px;
+    margin-top: 44px;
+}
+.wzx-plr-act {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+.wzx-plr-act:hover {
+    transform: scale(1.1);
+}
+.wzx-plr-act span {
+    font-size: 12px;
+    color: #b9b9b9;
+}
+.wzx-plr-act-gap {
+    flex: 1;
+}
+.wzx-plr-act-plain {
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+.wzx-plr-act-plain:hover {
+    transform: scale(1.15);
+}
+/* 细线进度条：白色已播放部分 + 圆形拖动点 */
+.wzx-plr-progress {
+    position: relative;
+    height: 3px;
+    background: #4d4d4d;
+    border-radius: 2px;
+    margin: 18px 6px 0;
+    cursor: pointer;
+}
+.wzx-plr-progress-inner {
+    height: 100%;
+    width: 0;
+    background: #ffffff;
+    border-radius: 2px;
+}
+.wzx-plr-progress-dot {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffffff;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+/* 底部控制区：圆形首页 + 大播放胶囊 + 定时图标 */
+.wzx-plr-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+.wzx-plr-circle.big {
+    width: 58px;
+    height: 58px;
+    background: #3d3d3d;
+}
+/* 中央播放/暂停胶囊 */
+.wzx-plr-play-pill {
+    width: 190px;
+    height: 62px;
+    border-radius: 31px;
+    background: #3d3d3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+.wzx-plr-play-pill:hover {
+    background: #4a4a4a;
+}
+.wzx-plr-play-pill:active {
+    transform: scale(0.97);
+}
+.wzx-plr-play-pill svg {
+    width: 26px;
+    height: 26px;
+}

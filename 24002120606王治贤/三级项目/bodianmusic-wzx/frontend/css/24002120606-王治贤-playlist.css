@@ -1,0 +1,54 @@
+/* 姓名：王治贤 学号：24002120606 歌单页样式（音乐风格分区） */
+/* 顶部 Music Logo 栏 */
+.wzx-pl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.wzx-pl-logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+.wzx-pl-back {
+    font-size: 14px;
+    color: #88aaff;
+    cursor: pointer;
+}
+/* 单个音乐风格分区：中文小标签 + 彩色英文大标题 + 四张封面 */
+.wzx-genre-section {
+    margin-bottom: 24px;
+}
+.wzx-genre-zh {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 13px;
+    color: #9aa0b5;
+    margin-bottom: 2px;
+}
+.wzx-genre-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+/* 分区内四张正方形封面，横向一行铺满 */
+.wzx-genre-covers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.wzx-genre-covers img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    background: #16162c;
+}
+.wzx-genre-covers img:active {
+    transform: scale(0.95);
+}

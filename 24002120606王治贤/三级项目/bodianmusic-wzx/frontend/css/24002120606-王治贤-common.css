@@ -1,0 +1,134 @@
+/* 姓名：王治贤 学号：24002120606 全局公共样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #0b0b18;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+.wzx-container {
+    padding: 16px;
+    padding-bottom: 104px;
+}
+/* 复刻图片样式：底部悬浮导航条（左侧首页 / 中间播放胶囊 / 右侧我的） */
+.wzx-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    z-index: 60;
+}
+/* 左右圆形按钮 */
+.wzx-dock-circle {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #1c1c21;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+}
+.wzx-dock-circle:hover {
+    background: #2a2a30;
+    transform: scale(1.05);
+}
+/* 中间当前播放歌曲胶囊 */
+.wzx-dock-pill {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1c1c21;
+    border-radius: 30px;
+    padding: 5px 16px 5px 5px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.wzx-dock-pill:hover {
+    background: #2a2a30;
+}
+.wzx-dock-pill img {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #26262b;
+}
+.wzx-dock-pill-info {
+    min-width: 0;
+}
+.wzx-dock-pill-name {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 15px;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.wzx-dock-pill-singer {
+    font-size: 11px;
+    color: #8a8a8a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.wzx-card {
+    background: #16162c;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+.wzx-btn {
+    background: #3048b0;
+    border: none;
+    color: #ffffff;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.wzx-btn:active {
+    background: #203480;
+}
+.wzx-back {
+    margin-bottom: 12px;
+    color: #88aaff;
+    font-size: 15px;
+    cursor: pointer;
+}
+.wzx-hidden {
+    display: none !important;
+}
+h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}

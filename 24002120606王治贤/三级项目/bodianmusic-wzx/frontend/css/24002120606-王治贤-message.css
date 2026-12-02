@@ -1,0 +1,90 @@
+/* 姓名：王治贤 学号：24002120606 消息中心页样式 */
+/* 消息页容器：底部多预留迷你播放器高度 */
+.wzx-message-page {
+    padding-bottom: 150px;
+}
+/* 顶部返回箭头 + 居中标题 */
+.wzx-msg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+.wzx-msg-back {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.wzx-msg-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+.wzx-msg-head-space {
+    width: 32px;
+}
+/* 官方 / 私信 切换标签 */
+.wzx-msg-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 56px;
+    margin-bottom: 26px;
+}
+.wzx-msg-tab {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 18px;
+    color: #8a8a8a;
+    padding-bottom: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+.wzx-msg-tab.active {
+    color: #ffffff;
+    border-bottom: 3px solid #3ee17a;
+}
+/* 官方消息列表：渐变圆形图标 + 标题 + 描述 */
+.wzx-msg-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 0;
+    cursor: pointer;
+}
+.wzx-msg-item:active {
+    opacity: 0.7;
+}
+.wzx-msg-icon {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.wzx-msg-info {
+    min-width: 0;
+}
+.wzx-msg-name {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 17px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+.wzx-msg-desc {
+    font-size: 12px;
+    color: #8a8a8a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* 私信空状态文字 */
+.wzx-msg-dm {
+    text-align: center;
+    color: #8a8a8a;
+    font-size: 14px;
+    padding: 40px 0;
+}

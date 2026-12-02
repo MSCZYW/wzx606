@@ -1,0 +1,352 @@
+/* 姓名：王治贤 学号：24002120606 我的页面样式（复刻图片版式） */
+/* 我的页面容器：底部多预留迷你播放器高度 */
+.wzx-mine-page {
+    padding-bottom: 150px;
+}
+/* 顶部 Mine 标题 + VIP / 消息 / 设置栏 */
+.wzx-mine-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.wzx-mine-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+}
+.wzx-mine-head-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+/* 绿色 VIP 待续费胶囊 */
+.wzx-mine-vip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #12261a;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    color: #3ee17a;
+    cursor: pointer;
+}
+.wzx-mine-vip-badge {
+    background: #3ee17a;
+    color: #0d1a12;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+.wzx-mine-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #1c1c21;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+/* 用户信息卡：头像 + 名称 + ¥1开通 + 两个中心按钮 */
+.wzx-user-card {
+    background: #161618;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+.wzx-user-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.wzx-user-card-top img {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #26262b;
+}
+.wzx-user-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+/* 金色 ¥1开通 徽标 */
+.wzx-user-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #3a3320;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+}
+.wzx-user-card-btns {
+    display: flex;
+    gap: 10px;
+}
+/* 金棕渐变会员中心按钮 */
+.wzx-mine-btn-vip {
+    flex: 2;
+    background: linear-gradient(135deg, #a8781f, #7a5312);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+}
+.wzx-mine-btn-vip small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 4px;
+}
+/* 棕色活动中心按钮 */
+.wzx-mine-btn-act {
+    flex: 1;
+    background: linear-gradient(135deg, #6b4a2a, #4a3220);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+/* 喜欢 / 最近 / 本地 三张媒体卡片 */
+.wzx-mine-media-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.wzx-mine-media-card {
+    flex: 1;
+    position: relative;
+    height: 110px;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #161618;
+}
+.wzx-mine-media-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.55;
+    filter: blur(1px);
+}
+.wzx-mine-media-label {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    font-size: 13px;
+    color: #ffffff;
+}
+.wzx-mine-media-play {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(30, 30, 34, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.wzx-mine-media-play i {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 4px 0 4px 7px;
+    border-color: transparent transparent transparent #e6e6e6;
+    display: block;
+}
+/* 自建歌单 / 收藏歌单 切换标签 */
+.wzx-mine-tabs {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+.wzx-mine-tab {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 17px;
+    color: #8a8a8a;
+    cursor: pointer;
+}
+.wzx-mine-tab.active {
+    color: #ffffff;
+}
+/* 歌单操作行：左侧图标方块 + 文字 */
+.wzx-mine-action {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #161618;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #e6e6e6;
+    cursor: pointer;
+}
+.wzx-mine-action-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #26262b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.wzx-mine-action-ai span {
+    font-size: 16px;
+    font-weight: 800;
+    color: #3ee17a;
+}
+/* 收藏歌单列表行 */
+.wzx-mine-fav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #161618;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+.wzx-mine-fav-item img {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #26262b;
+}
+.wzx-mine-fav-name {
+    font-size: 15px;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+.wzx-mine-fav-count {
+    font-size: 12px;
+    color: #8a8a8a;
+}
+/* 波波排行榜分区 */
+.wzx-mine-rank-section {
+    margin-top: 20px;
+}
+.wzx-mine-rank-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+}
+.wzx-mine-rank-arrow {
+    width: 10px;
+    height: 10px;
+    border-top: 2.5px solid #b9b9b9;
+    border-right: 2.5px solid #b9b9b9;
+    transform: rotate(45deg);
+    display: block;
+}
+/* 横向滑动的排行榜卡片行 */
+.wzx-mine-rank-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.wzx-mine-rank-row::-webkit-scrollbar {
+    display: none;
+}
+.wzx-mine-rank-card {
+    flex-shrink: 0;
+    width: 300px;
+    background: #1c1c21;
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+}
+.wzx-mine-rank-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+.wzx-mine-rank-card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ffffff;
+}
+/* 绿色播放胶囊 */
+.wzx-mine-rank-play {
+    width: 38px;
+    height: 26px;
+    border-radius: 13px;
+    background: #3ee17a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.wzx-mine-rank-play i {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent #12121a;
+    display: block;
+}
+.wzx-mine-rank-date {
+    font-size: 11px;
+    color: #8a8a8a;
+    margin-bottom: 10px;
+}
+/* 榜单歌曲行：封面 + 排名 + 歌名/歌手 */
+.wzx-mine-rank-song {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+.wzx-mine-rank-song img {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #26262b;
+}
+.wzx-mine-rank-song .rank {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+    width: 14px;
+    flex-shrink: 0;
+}
+.wzx-mine-rank-song-name {
+    font-size: 14px;
+    color: #ffffff;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.wzx-mine-rank-song-singer {
+    font-size: 12px;
+    color: #8a8a8a;
+}

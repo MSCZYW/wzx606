@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- 姓名：王治贤 学号：24002120606 我的歌单页【音乐风格分区浏览】 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波点音乐复刻-我的歌单</title>
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-common.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-playlist.css">
+</head>
+<body>
+    <div class="wzx-container">
+        <!-- 复刻图片样式：Music Logo 顶栏 -->
+        <div class="wzx-pl-head">
+            <div class="wzx-pl-logo">Music</div>
+            <div class="wzx-pl-back" onclick="history.back()">← 返回</div>
+        </div>
+
+        <!-- 音乐风格分区列表（JS 动态渲染，封面由 AI 自动生成） -->
+        <div id="wzxGenreList"></div>
+    </div>
+
+    <!-- 底部悬浮导航条：左首页 / 中播放器 / 右我的 -->
+    <div class="wzx-dock" id="wzxDock"></div>
+
+    <script src="js/wzx-data.js"></script>
+    <script src="js/wzx-common.js"></script>
+    <script src="js/wzx-playlist.js"></script>
+</body>
+</html>

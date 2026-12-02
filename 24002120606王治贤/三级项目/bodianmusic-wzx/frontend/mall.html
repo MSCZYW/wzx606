@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  作者：王治贤
+  建立时间：2026-12-02
+  使用大模型：Trae AI
+  功能名称：波点音乐商城页【热销榜单 + 热卖商品网格】
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波点音乐复刻-商城</title>
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-common.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-mall.css">
+</head>
+<body>
+    <div class="wzx-container">
+        <!-- 复刻图片样式：Logo + 乐库/商城切换顶栏 -->
+        <div class="wzx-mall-head">
+            <div class="wzx-mall-logo">Music</div>
+            <div class="wzx-mall-tabs">
+                <span onclick="location.href='playlist.html'">乐库</span>
+                <span class="active">商城</span>
+            </div>
+            <div class="wzx-mall-search" onclick="location.href='search.html'">
+                <span class="iconfont icon-sousuo"></span>
+                <span>搜索</span>
+            </div>
+        </div>
+
+        <!-- 热销抢购榜（JS 动态渲染，商品图 AI 自动生成） -->
+        <section class="wzx-mall-section">
+            <h3>热销抢购榜</h3>
+            <div id="wzxMallRank"></div>
+        </section>
+
+        <!-- 热卖商品（两列网格，JS 动态渲染） -->
+        <section class="wzx-mall-section">
+            <h3>热卖商品</h3>
+            <div class="wzx-mall-grid" id="wzxMallGoods"></div>
+        </section>
+    </div>
+
+    <!-- 底部悬浮导航条：左首页 / 中播放器 / 右我的 -->
+    <div class="wzx-dock" id="wzxDock"></div>
+
+    <script src="js/wzx-data.js"></script>
+    <script src="js/wzx-common.js"></script>
+    <script src="js/wzx-mall.js"></script>
+</body>
+</html>

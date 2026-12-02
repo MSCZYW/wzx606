@@ -1,0 +1,498 @@
+/* 姓名：王治贤 学号：24002120606 首页样式 */
+/* 复刻图片样式：深色顶部导航栏（Logo + 导航链接 + 搜索框 + 圆形音乐按钮） */
+.wzx-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 4px;
+    background-color: rgba(17, 17, 20, 0.96);
+}
+/* 白色粗体 Music Logo，下方带波点小圆条 */
+.wzx-logo {
+    position: relative;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    padding-bottom: 7px;
+    cursor: pointer;
+    user-select: none;
+}
+.wzx-logo-dot {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 4px;
+    border-radius: 2px;
+    background: #ffffff;
+}
+/* 楷体风格的顶部导航链接 */
+.wzx-top-nav {
+    display: flex;
+    gap: 16px;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 17px;
+    color: #e8e8e8;
+}
+.wzx-top-nav span {
+    cursor: pointer;
+}
+.wzx-top-nav span:active {
+    color: #6388ff;
+}
+/* 深色胶囊形搜索入口，楷体灰色占位文字 */
+.wzx-search-entry {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #26262b;
+    padding: 10px 16px;
+    border-radius: 22px;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 15px;
+    color: #b9b9b9;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.wzx-search-entry .iconfont {
+    font-size: 15px;
+    color: #b9b9b9;
+}
+/* 右侧圆形音乐按钮 */
+.wzx-music-btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #26262b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+/* 复刻图片样式：横向滚动的推荐卡片行 */
+.wzx-card-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+}
+.wzx-card-row::-webkit-scrollbar {
+    display: none;
+}
+/* 单张深色圆角卡片：双封面 + 中文标题 + 彩色英文副标题 + 播放胶囊 */
+.wzx-style-card {
+    flex-shrink: 0;
+    width: 200px;
+    background: #1c1c21;
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.wzx-style-card:active {
+    transform: scale(0.97);
+}
+/* 卡片顶部两张并排的圆角专辑封面 */
+.wzx-card-covers {
+    display: flex;
+    gap: 8px;
+}
+.wzx-card-covers img {
+    width: calc(50% - 4px);
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    object-fit: cover;
+}
+.wzx-card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 14px;
+    color: #ffffff;
+}
+.wzx-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+.wzx-card-sub {
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+}
+/* 播放胶囊按钮，内部为三角形播放图标 */
+.wzx-card-play {
+    flex-shrink: 0;
+    width: 38px;
+    height: 26px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.wzx-card-play i {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent #12121a;
+    display: block;
+}
+/* 各卡片的主题色（副标题文字色 + 播放胶囊背景色） */
+.wzx-accent-green { color: #3ee17a; }
+.wzx-accent-green-bg { background: #3ee17a; }
+.wzx-accent-purple { color: #8f7dff; }
+.wzx-accent-purple-bg { background: #8f7dff; }
+.wzx-accent-orange { color: #ff7a5c; }
+.wzx-accent-orange-bg { background: #ff7a5c; }
+.wzx-accent-gold { color: #ffc94d; }
+.wzx-accent-gold-bg { background: #ffc94d; }
+/* 复刻图片样式：偶遇心动单曲分区 */
+.wzx-heart-section {
+    margin-bottom: 18px;
+}
+.wzx-heart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+/* 楷体分区标题 + 灰色播放三角 */
+.wzx-heart-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+.wzx-heart-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+}
+.wzx-heart-play i {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 7px 0 7px 12px;
+    border-color: transparent transparent transparent #cfcfcf;
+    display: block;
+}
+/* 标题行右侧：金色 ¥1开通 胶囊 + 刷新按钮 */
+.wzx-heart-head-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.wzx-heart-vip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #3a3320;
+    padding: 6px 14px;
+    border-radius: 18px;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+}
+.wzx-heart-refresh {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.wzx-heart-refresh:active svg {
+    transform: rotate(180deg);
+}
+/* 横向滑动的歌曲分组卡片行 */
+.wzx-heart-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.wzx-heart-row::-webkit-scrollbar {
+    display: none;
+}
+/* 单个深色圆角卡片，内含三首歌曲行 */
+.wzx-heart-block {
+    flex-shrink: 0;
+    width: 340px;
+    background: #1c1c21;
+    border-radius: 20px;
+    padding: 18px 16px;
+    cursor: pointer;
+}
+/* 卡片内歌曲行：圆角封面 + 标题/歌手 + 心形收藏 */
+.wzx-heart-song {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+}
+.wzx-heart-song img {
+    width: 58px;
+    height: 58px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+.wzx-heart-info {
+    flex: 1;
+    min-width: 0;
+}
+.wzx-heart-song-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.wzx-heart-song-singer {
+    font-size: 13px;
+    color: #8a8a8a;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.wzx-heart-like {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.wzx-heart-like svg {
+    transition: transform 0.15s ease;
+}
+.wzx-heart-like:active svg {
+    transform: scale(1.25);
+}
+/* 收藏后心形填充为红色 */
+.wzx-heart-like.liked svg path {
+    fill: #ff4d6d;
+    stroke: #ff4d6d;
+}
+.wzx-recommend-list {
+    display: flex;
+    flex-direction: column;
+}
+/* 复刻图片样式：宝藏歌单库分区 */
+.wzx-treasure-section {
+    margin-bottom: 18px;
+}
+.wzx-treasure-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+/* 楷体分区标题 */
+.wzx-treasure-title {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+}
+/* 右侧灰色箭头 */
+.wzx-treasure-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+}
+.wzx-treasure-arrow i {
+    width: 10px;
+    height: 10px;
+    border-top: 2.5px solid #b9b9b9;
+    border-right: 2.5px solid #b9b9b9;
+    transform: rotate(45deg);
+    display: block;
+}
+/* 横向滑动的大封面歌单卡片行 */
+.wzx-treasure-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.wzx-treasure-row::-webkit-scrollbar {
+    display: none;
+}
+.wzx-treasure-card {
+    flex-shrink: 0;
+    width: 200px;
+    cursor: pointer;
+}
+/* 大尺寸圆角正方形封面，左下角叠加播放量 */
+.wzx-treasure-cover {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 18px;
+    overflow: hidden;
+}
+.wzx-treasure-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.wzx-treasure-count {
+    position: absolute;
+    left: 12px;
+    bottom: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+/* 封面下方楷体两行歌单标题 */
+.wzx-treasure-card-title {
+    margin-top: 10px;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 17px;
+    line-height: 1.4;
+    color: #d6d6d6;
+}
+/* 复刻图片样式：轮播 banner */
+.wzx-carousel {
+    position: relative;
+    height: 190px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+/* 滑动轨道，横向排列所有轮播页，通过 translateX 切换 */
+.wzx-carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+/* 单张轮播页：整幅封面 + 左上角标签 + 签名文字 + 右下角歌手名 */
+.wzx-carousel-slide {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+}
+.wzx-carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.wzx-carousel-label {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+/* 手写签名风格的斜置文字 */
+.wzx-carousel-sign {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    font-family: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
+    font-size: 42px;
+    color: #ff9fe8;
+    transform: rotate(-8deg);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+}
+.wzx-carousel-artist {
+    position: absolute;
+    right: 60px;
+    bottom: 12px;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+/* 右下角指示圆点，当前页圆点更大更亮 */
+.wzx-carousel-dots {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 5;
+}
+.wzx-carousel-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.wzx-carousel-dots span.active {
+    width: 11px;
+    height: 11px;
+    background: #ffffff;
+}
+.wzx-song-card {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.wzx-song-card:active {
+    transform: scale(0.98);
+}
+.wzx-song-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.wzx-song-title {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+.wzx-song-meta {
+    font-size: 12px;
+    color: #9aa0b5;
+}
+.wzx-quick-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+.wzx-nav-item {
+    flex: 1;
+    text-align: center;
+    padding: 16px 0;
+    background: #16162c;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #c6ccff;
+    cursor: pointer;
+}

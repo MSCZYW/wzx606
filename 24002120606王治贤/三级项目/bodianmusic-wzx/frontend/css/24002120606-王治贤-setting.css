@@ -1,0 +1,147 @@
+/* 姓名：王治贤 学号：24002120606 设置页样式（复刻图片版式） */
+/* 设置页容器：底部预留退出按钮高度 */
+.wzx-setting-page {
+    padding-bottom: 40px;
+}
+/* 顶部返回 + 居中标题 + 更多图标 */
+.wzx-set-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.wzx-set-back,
+.wzx-set-more {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.wzx-set-back:hover,
+.wzx-set-more:hover {
+    background: #26262b;
+}
+.wzx-set-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+/* 分组标签（楷体灰色小字） */
+.wzx-set-group-title {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 13px;
+    color: #8a8a8a;
+    padding: 16px 4px 8px;
+}
+/* 分组面板：深色圆角容器 */
+.wzx-set-group {
+    background: #161618;
+    border-radius: 14px;
+    overflow: hidden;
+}
+/* 设置行：名称（+描述）+ 右侧控件 */
+.wzx-set-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    border-bottom: 1px solid #222222;
+    cursor: pointer;
+}
+.wzx-set-row:last-child {
+    border-bottom: none;
+}
+.wzx-set-row:hover {
+    background: #1f1f24;
+}
+.wzx-set-row:active {
+    background: #202024;
+}
+.wzx-set-row-info {
+    min-width: 0;
+}
+.wzx-set-row-name {
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 15px;
+    color: #e6e6e6;
+}
+.wzx-set-row-desc {
+    font-size: 11px;
+    color: #7a7a7a;
+    margin-top: 4px;
+}
+/* 行右侧灰色箭头 */
+.wzx-set-arrow {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #6f6f6f;
+    border-right: 2px solid #6f6f6f;
+    transform: rotate(45deg);
+}
+/* 缓存数值 */
+.wzx-set-cache {
+    font-size: 12px;
+    color: #8a8a8a;
+    margin-right: 8px;
+}
+/* 可交互开关：胶囊滑块 */
+.wzx-set-switch {
+    flex-shrink: 0;
+    width: 46px;
+    height: 26px;
+    border-radius: 13px;
+    background: #3a3a40;
+    position: relative;
+    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* 开关悬停：微微放大并带绿色光晕 */
+.wzx-set-switch:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 8px rgba(46, 192, 138, 0.45);
+}
+.wzx-set-switch i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: left 0.25s ease;
+}
+/* 开关打开状态：绿色背景 + 滑块右移 */
+.wzx-set-switch.on {
+    background: #2ec08a;
+}
+.wzx-set-switch.on i {
+    left: 23px;
+}
+/* 底部绿色退出登录按钮 */
+.wzx-set-logout {
+    margin: 28px auto 0;
+    width: 200px;
+    text-align: center;
+    background: #2ec08a;
+    border-radius: 22px;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #10241c;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+/* 退出按钮悬停：上浮 + 加深阴影 */
+.wzx-set-logout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(46, 192, 138, 0.35);
+}
+.wzx-set-logout:active {
+    opacity: 0.85;
+    transform: translateY(0);
+}

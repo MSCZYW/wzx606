@@ -1,0 +1,162 @@
+/* 姓名：王治贤 学号：24002120606 商城页样式 */
+/* 顶部 Logo + 乐库/商城切换栏 */
+.wzx-mall-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+.wzx-mall-logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+/* 楷体切换标签，当前页带下划线 */
+.wzx-mall-tabs {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    font-family: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    font-size: 17px;
+    color: #b9b9b9;
+}
+.wzx-mall-tabs span {
+    cursor: pointer;
+}
+.wzx-mall-tabs .active {
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+    padding-bottom: 2px;
+}
+.wzx-mall-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #26262b;
+    padding: 8px 14px;
+    border-radius: 18px;
+    font-size: 13px;
+    color: #b9b9b9;
+    cursor: pointer;
+}
+.wzx-mall-search .iconfont {
+    font-size: 14px;
+}
+.wzx-mall-section {
+    margin-bottom: 22px;
+}
+/* 热销抢购榜：缩略图 + 排名序号与商品名 + 价格 + 购买按钮 */
+.wzx-mall-rank-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1c1c21;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+.wzx-mall-rank-item img {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #16162c;
+}
+.wzx-mall-rank-info {
+    flex: 1;
+    min-width: 0;
+}
+.wzx-mall-rank-name {
+    font-size: 14px;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.wzx-mall-rank-name em {
+    font-style: normal;
+    font-weight: 800;
+    color: #ff5a4e;
+    margin-right: 6px;
+}
+.wzx-mall-rank-name em.top2 {
+    color: #ffc94d;
+}
+.wzx-mall-rank-name em.top3 {
+    color: #8f7dff;
+}
+.wzx-mall-rank-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+.wzx-mall-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ff7a5c;
+}
+/* 深色小胶囊购买按钮 */
+.wzx-mall-buy {
+    flex-shrink: 0;
+    background: #2a2a30;
+    border-radius: 14px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: #ffffff;
+    cursor: pointer;
+}
+.wzx-mall-buy:active {
+    background: #3a3a42;
+}
+/* 热卖商品两列网格 */
+.wzx-mall-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+.wzx-mall-card {
+    background: #1c1c21;
+    border-radius: 14px;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.wzx-mall-card:active {
+    transform: scale(0.97);
+}
+.wzx-mall-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    object-fit: cover;
+    background: #16162c;
+}
+.wzx-mall-card-name {
+    font-size: 13px;
+    color: #d6d6d6;
+    line-height: 1.4;
+    margin-top: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.wzx-mall-card-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ff7a5c;
+    margin-top: 6px;
+}
+/* 图片懒加载：未加载时隐藏，加载完成后淡入 */
+.wzx-mall-lazy {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.wzx-mall-lazy.loaded,
+.wzx-mall-lazy.wzx-mall-error {
+    opacity: 1;
+}

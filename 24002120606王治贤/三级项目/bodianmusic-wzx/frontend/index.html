@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<!-- 姓名：王治贤 学号：24002120606 首页【一级页面】 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波点音乐复刻-首页</title>
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-common.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-index.css">
+</head>
+<body>
+    <div class="wzx-container">
+        <!-- 复刻图片样式：深色顶部导航栏 -->
+        <div class="wzx-topbar">
+            <div class="wzx-logo">Music<span class="wzx-logo-dot"></span></div>
+            <nav class="wzx-top-nav">
+                <span onclick="location.href='category.html'">乐库</span>
+                <span onclick="location.href='mall.html'">商城</span>
+            </nav>
+            <div class="wzx-search-entry" onclick="location.href='search.html'">
+                <span class="iconfont icon-sousuo"></span>
+                <span>鹿晗 晚风</span>
+            </div>
+            <div class="wzx-music-btn" onclick="location.href='player.html'">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9.2"/>
+                    <path d="M10.2 15.2V9.4l5-1.4v5.8"/>
+                    <circle cx="8.7" cy="15.3" r="1.5" fill="#ffffff" stroke="none"/>
+                    <circle cx="13.7" cy="13.9" r="1.5" fill="#ffffff" stroke="none"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 复刻图片样式：横向滚动的四张推荐卡片 -->
+        <section class="wzx-card-row">
+            <div class="wzx-style-card" onclick="location.href='playlist.html'">
+                <div class="wzx-card-covers">
+                    <img src="images/cover1.png" alt="潮趣日推封面1">
+                    <img src="images/cover2.png" alt="潮趣日推封面2">
+                </div>
+                <div class="wzx-card-title">潮趣日推</div>
+                <div class="wzx-card-bottom">
+                    <span class="wzx-card-sub wzx-accent-green">Daily Songs</span>
+                    <span class="wzx-card-play wzx-accent-green-bg"><i></i></span>
+                </div>
+            </div>
+            <div class="wzx-style-card" onclick="location.href='category.html'">
+                <div class="wzx-card-covers">
+                    <img src="images/cover3.png" alt="新歌大赏封面1">
+                    <img src="images/cover4.png" alt="新歌大赏封面2">
+                </div>
+                <div class="wzx-card-title">新歌大赏</div>
+                <div class="wzx-card-bottom">
+                    <span class="wzx-card-sub wzx-accent-purple">New Songs</span>
+                    <span class="wzx-card-play wzx-accent-purple-bg"><i></i></span>
+                </div>
+            </div>
+            <div class="wzx-style-card" onclick="location.href='category.html'">
+                <div class="wzx-card-covers">
+                    <img src="images/cover2.png" alt="排行榜封面1">
+                    <img src="images/cover3.png" alt="排行榜封面2">
+                </div>
+                <div class="wzx-card-title">排行榜</div>
+                <div class="wzx-card-bottom">
+                    <span class="wzx-card-sub wzx-accent-orange">Top List</span>
+                    <span class="wzx-card-play wzx-accent-orange-bg"><i></i></span>
+                </div>
+            </div>
+            <div class="wzx-style-card" onclick="location.href='playlist.html'">
+                <div class="wzx-card-covers">
+                    <img src="images/cover4.png" alt="百万收藏封面1">
+                    <img src="images/cover1.png" alt="百万收藏封面2">
+                </div>
+                <div class="wzx-card-title">百万收藏</div>
+                <div class="wzx-card-bottom">
+                    <span class="wzx-card-sub wzx-accent-gold">Million Hits</span>
+                    <span class="wzx-card-play wzx-accent-gold-bg"><i></i></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 复刻图片样式：心动单曲分组区（标题行 + 四个横向滑动卡片） -->
+        <section class="wzx-heart-section">
+            <div class="wzx-heart-head">
+                <div class="wzx-heart-title">偶遇心动单曲<span class="wzx-heart-play"><i></i></span></div>
+                <div class="wzx-heart-head-right">
+                    <div class="wzx-heart-vip">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="#f5c542"><path d="M3 8.5l4.2 3.6L12 5.5l4.8 6.6L21 8.5V18H3V8.5z"/></svg>
+                        <span>¥1开通</span>
+                    </div>
+                    <div class="wzx-heart-refresh" id="wzxHeartRefresh">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#b9b9b9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="wzx-heart-row" id="wzxHeartRow"></div>
+        </section>
+
+        <!-- 复刻图片样式：宝藏歌单库分区（四个横向滑动歌单卡片） -->
+        <section class="wzx-treasure-section">
+            <div class="wzx-treasure-head" onclick="location.href='playlist.html'">
+                <div class="wzx-treasure-title">宝藏歌单库</div>
+                <span class="wzx-treasure-arrow"><i></i></span>
+            </div>
+            <div class="wzx-treasure-row" id="wzxTreasureRow"></div>
+        </section>
+
+        <!-- 复刻图片样式：轮播 banner（自动播放 + 指示圆点） -->
+        <div class="wzx-carousel" id="wzxCarousel">
+            <div class="wzx-carousel-track" id="wzxCarouselTrack"></div>
+            <div class="wzx-carousel-dots" id="wzxCarouselDots"></div>
+        </div>
+
+        <section class="wzx-quick-nav">
+            <div class="wzx-nav-item" onclick="location.href='category.html'">音乐分类</div>
+            <div class="wzx-nav-item" onclick="location.href='playlist.html'">我的歌单</div>
+            <div class="wzx-nav-item" onclick="location.href='player.html'">播放器</div>
+            <div class="wzx-nav-item" onclick="location.href='kb.html'">知识库管理</div>
+            <div class="wzx-nav-item" onclick="location.href='rag.html'">AI 知识问答</div>
+        </section>
+    </div>
+
+    <!-- 底部悬浮导航条：左首页 / 中播放器 / 右我的 -->
+    <div class="wzx-dock" id="wzxDock"></div>
+
+    <script src="js/wzx-data.js"></script>
+    <script src="js/wzx-common.js"></script>
+    <script src="js/wzx-index.js"></script>
+</body>
+</html>

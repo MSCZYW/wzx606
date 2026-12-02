@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  作者：王治贤
+  建立时间：2026-12-02
+  使用大模型：Trae AI
+  功能名称：波点音乐消息中心页【官方/私信消息分类列表】
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>波点音乐复刻-消息中心</title>
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-common.css">
+    <link rel="stylesheet" href="css/24002120606-王治贤-message.css">
+</head>
+<body>
+    <div class="wzx-container wzx-message-page">
+        <!-- 复刻图片样式：返回箭头 + 居中标题 -->
+        <div class="wzx-msg-head">
+            <div class="wzx-msg-back" onclick="history.back()">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#e6e6e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            </div>
+            <div class="wzx-msg-title">消息中心</div>
+            <div class="wzx-msg-head-space"></div>
+        </div>
+
+        <!-- 官方 / 私信 切换标签 -->
+        <div class="wzx-msg-tabs">
+            <span class="wzx-msg-tab active" data-tab="official">官方</span>
+            <span class="wzx-msg-tab" data-tab="dm">私信</span>
+        </div>
+
+        <!-- 官方消息列表（JS 动态渲染，图标为渐变圆形） -->
+        <div class="wzx-msg-list" id="wzxMsgOfficial"></div>
+
+        <!-- 私信空状态 -->
+        <div class="wzx-msg-dm wzx-hidden" id="wzxMsgDm">暂无私信消息，快去关注好友吧~</div>
+    </div>
+
+    <!-- 底部悬浮导航条：左首页 / 中播放器 / 右我的 -->
+    <div class="wzx-dock" id="wzxDock"></div>
+
+    <script src="js/wzx-data.js"></script>
+    <script src="js/wzx-common.js"></script>
+    <script src="js/wzx-message.js"></script>
+</body>
+</html>
