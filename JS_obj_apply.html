@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  姓名：王治贤 | 学号：24002120606
+  时间：2026-12-21 | 大模型：Trae AI
+  功能名称：对象方法应用（call / apply / bind 改变 this 指向）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>对象方法应用 · call / apply / bind</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #14101C; color: #F2EADF; line-height: 1.8; padding: 40px 20px;
+    }
+    .wzx_wrap { max-width: 860px; margin: 0 auto; }
+    .wzx_title { font-size: 28px; color: #F5D000; margin-bottom: 8px; }
+    .wzx_desc { color: #8A84A0; margin-bottom: 28px; }
+    .wzx_card {
+      background: #1E182C; border: 1px solid #2E2645; border-left: 3px solid #00E5B0;
+      border-radius: 12px; padding: 22px 24px; margin-bottom: 20px;
+    }
+    .wzx_card h2 { font-size: 18px; margin-bottom: 12px; }
+    .wzx_list { list-style: disc inside; color: #B8B2CC; font-size: 15px; }
+    .wzx_demo {
+      margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: #16121F;
+      color: #00E5B0; font-family: Consolas, monospace; font-size: 14px; white-space: pre-wrap;
+    }
+    .wzx_btn {
+      margin-top: 14px; padding: 9px 22px; border: none; border-radius: 20px;
+      background: linear-gradient(135deg, #00E5B0, #00B894); color: #14101C; font-weight: 700; cursor: pointer;
+    }
+    .wzx_back { display: inline-block; margin-top: 26px; color: #5B8CFF; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wzx_wrap">
+    <h1 class="wzx_title">对象方法应用 · call / apply / bind</h1>
+    <p class="wzx_desc">三个方法都可以改变函数内部 this 的指向，区别在于传参方式与是否立即执行。</p>
+
+    <section class="wzx_card">
+      <h2>方法对比</h2>
+      <ul class="wzx_list">
+        <li><b>call</b>：this 后逐个传参，立即执行</li>
+        <li><b>apply</b>：第二个参数为数组，立即执行</li>
+        <li><b>bind</b>：返回一个绑定好 this 的新函数，不立即执行</li>
+      </ul>
+      <div class="wzx_demo" id="wzx_out">点击按钮查看三种方式的输出…</div>
+      <button class="wzx_btn" onclick="wzx_run()">运行 call / apply / bind</button>
+    </section>
+
+    <a class="wzx_back" href="index.html">← 返回目录</a>
+  </div>
+
+  <script>
+    var wzx_student = { name: "王治贤", grade: "大三" };
+    function wzx_intro(skill, year) {
+      return this.name + "（" + this.grade + "）擅长：" + skill + "，入学第 " + year + " 年";
+    }
+    function wzx_run() {
+      var callRes = wzx_intro.call(wzx_student, "网页设计", 3);
+      var applyRes = wzx_intro.apply(wzx_student, ["JS 交互", 3]);
+      var bound = wzx_intro.bind(wzx_student, "CSS 布局", 3);
+      var bindRes = bound();
+      var lines = ["call   -> " + callRes, "apply  -> " + applyRes, "bind   -> " + bindRes];
+      document.getElementById("wzx_out").textContent = lines.join("\n");
+      console.log(lines.join("\n"));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  姓名：王治贤 | 学号：24002120606
+  时间：2026-12-21 | 大模型：Trae AI
+  功能名称：抓小球游戏（二）· bind 绑定 this 的另一版本
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>抓小球游戏（二）· bind</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #14101C; color: #F2EADF; line-height: 1.8; padding: 40px 20px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .wzx_title { font-size: 26px; color: #F5D000; margin-bottom: 6px; }
+    .wzx_desc { color: #8A84A0; margin-bottom: 16px; }
+    .wzx_score { color: #00E5B0; margin-bottom: 16px; }
+    #wzx_field {
+      position: relative; width: 640px; height: 380px; max-width: 100%;
+      background: #1E182C; border: 1px solid #2E2645; border-radius: 12px; overflow: hidden;
+    }
+    .wzx_ball {
+      position: absolute; width: 34px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #F5D000, #b8860b);
+      cursor: pointer;
+    }
+    .wzx_back { margin-top: 18px; color: #5B8CFF; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1 class="wzx_title">抓小球游戏（二）· bind</h1>
+  <p class="wzx_desc">小球点击后调用 bind 预先绑定好 this 的计分函数，不立即执行、返回新函数。</p>
+  <div class="wzx_score">玩家：<span id="wzx_name">王治贤</span> ｜ 得分：<span id="wzx_score">0</span></div>
+  <div id="wzx_field"></div>
+  <a class="wzx_back" href="index.html">← 返回目录</a>
+
+  <script>
+    var wzx_player = { name: "王治贤", score: 0 };
+    function wzx_add(n) { this.score += n; }
+    // bind 预先把 this 绑定到玩家对象，返回新函数，之后点击直接调用
+    var wzx_boundAdd = wzx_add.bind(wzx_player);
+
+    var wzx_field = document.getElementById("wzx_field");
+    var wzx_scoreEl = document.getElementById("wzx_score");
+
+    function wzx_spawn() {
+      var ball = document.createElement("div");
+      ball.className = "wzx_ball";
+      ball.style.left = Math.random() * (wzx_field.clientWidth - 34) + "px";
+      ball.style.top = Math.random() * (wzx_field.clientHeight - 34) + "px";
+      ball.addEventListener("click", function () {
+        wzx_boundAdd(1); // 等价于 wzx_add.call(wzx_player, 1)，但 this 已绑定
+        wzx_scoreEl.textContent = wzx_player.score;
+        ball.remove();
+        wzx_spawn();
+      });
+      wzx_field.appendChild(ball);
+    }
+    wzx_spawn();
+  </script>
+</body>
+</html>

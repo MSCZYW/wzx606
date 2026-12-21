@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  姓名：王治贤 | 学号：24002120606
+  时间：2026-12-21 | 大模型：Trae AI
+  功能名称：事件冒泡与捕获演示（父子元素触发顺序）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>事件冒泡与捕获</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #14101C; color: #F2EADF; line-height: 1.8; padding: 40px 20px;
+    }
+    .wzx_wrap { max-width: 860px; margin: 0 auto; }
+    .wzx_title { font-size: 26px; color: #F5D000; margin-bottom: 6px; }
+    .wzx_desc { color: #8A84A0; margin-bottom: 22px; }
+    .wzx_box {
+      padding: 26px; border: 1px solid #2E2645; border-radius: 12px; background: #1E182C;
+    }
+    .wzx_parent { width: 100%; }
+    .wzx_child {
+      width: 220px; margin: 18px auto 0; padding: 18px; text-align: center;
+      border-radius: 10px; background: #2E2645; cursor: pointer;
+    }
+    .wzx_child.inner { background: #3A2F55; }
+    .wzx_log {
+      margin-top: 20px; padding: 16px; border-radius: 10px; background: #16121F;
+      color: #00E5B0; font-family: Consolas, monospace; font-size: 14px; white-space: pre-wrap;
+      min-height: 80px;
+    }
+    .wzx_back { display: inline-block; margin-top: 22px; color: #5B8CFF; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wzx_wrap">
+    <h1 class="wzx_title">事件冒泡与捕获</h1>
+    <p class="wzx_desc">点击内层盒子，观察控制台 / 下方日志中捕获阶段与冒泡阶段的触发顺序。</p>
+
+    <div class="wzx_box">
+      <div class="wzx_parent" id="wzx_parent">
+        父级 parent
+        <div class="wzx_child" id="wzx_child">
+          子级 child（点击我）
+        </div>
+      </div>
+    </div>
+
+    <div class="wzx_log" id="wzx_log">触发顺序会显示在这里…</div>
+    <a class="wzx_back" href="index.html">← 返回目录</a>
+  </div>
+
+  <script>
+    var wzx_log = document.getElementById("wzx_log");
+    var wzx_lines = [];
+    function wzx_print(msg) {
+      wzx_lines.push(msg);
+      wzx_log.textContent = wzx_lines.join("\n");
+      console.log(msg);
+    }
+
+    var parent = document.getElementById("wzx_parent");
+    var child = document.getElementById("wzx_child");
+
+    // 第三个参数 true 表示捕获阶段触发，false 表示冒泡阶段触发
+    parent.addEventListener("click", function () { wzx_print("父级 · 冒泡阶段"); }, false);
+    child.addEventListener("click", function () { wzx_print("子级 · 冒泡阶段"); }, false);
+    parent.addEventListener("click", function () { wzx_print("父级 · 捕获阶段"); }, true);
+    child.addEventListener("click", function () { wzx_print("子级 · 捕获阶段"); }, true);
+
+    // 清空日志
+    wzx_log.addEventListener("dblclick", function () { wzx_lines = []; wzx_log.textContent = ""; });
+  </script>
+</body>
+</html>

@@ -1,259 +1,532 @@
 <!DOCTYPE html>
+<!--
+  姓名：王治贤 | 学号：24002120606
+  时间：2026-12-21 | 大模型：Trae AI（Doubao）
+  功能名称：高级网页设计课堂作品集目录（原生 HTML/CSS，登记全部练习入口）
+-->
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>wzxczy · 课堂作品集</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --wzx-bg: #14101C;
-    --wzx-surface: #1E182C;
-    --wzx-accent: #F5D000;
-    --wzx-accent-2: #00E5B0;
-    --wzx-text: #F2EADF;
-    --wzx-text-dim: #8A84A0;
-    --wzx-border: #2E2645;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Inter', system-ui, sans-serif;
-    background: var(--wzx-bg);
-    color: var(--wzx-text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="王治贤《高级网页设计》课堂实践作品集：布局、图标、JavaScript、交互、Swiper、移动端传感器与 AI 能力实践练习目录。" />
+  <title>王治贤 · 高级网页设计课堂作品集</title>
+  <style>
+    :root {
+      --wzx-bg: #14101C;
+      --wzx-surface: #1E182C;
+      --wzx-surface-2: #261F38;
+      --wzx-accent: #F5D000;
+      --wzx-accent-2: #00E5B0;
+      --wzx-text: #F2EADF;
+      --wzx-text-dim: #8A84A0;
+      --wzx-border: #2E2645;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 86% 8%, rgba(245, 208, 0, 0.10), transparent 26rem),
+        var(--wzx-bg);
+      color: var(--wzx-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
 
-  /* Hero */
-  .wzx_hero {
-    padding: 96px 48px 72px;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-  .wzx_hero-meta {
-    font-size: 0.72rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--wzx-text-dim);
-    margin-bottom: 24px;
-  }
-  .wzx_hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    font-size: 3.8rem;
-    line-height: 1.08;
-    letter-spacing: -0.8px;
-  }
-  .wzx_hero h1 em {
-    font-style: italic;
-    color: var(--wzx-accent);
-    font-weight: 400;
-  }
-  .wzx_hero-desc {
-    margin-top: 24px;
-    max-width: 520px;
-    color: var(--wzx-text-dim);
-    font-size: 0.95rem;
-  }
+    .wzx_shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 52px;
+    }
 
-  /* 分区标题 */
-  .wzx_section {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 48px 80px;
-  }
-  .wzx_section-label {
-    font-size: 0.7rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--wzx-text-dim);
-    margin-bottom: 12px;
-  }
-  .wzx_section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    margin-bottom: 32px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--wzx-border);
-  }
+    /* 顶栏 */
+    .wzx_topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; font-size: 13px; letter-spacing: 0.08em; color: var(--wzx-text-dim);
+    }
+    .wzx_mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--wzx-text); }
+    .wzx_mark-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--wzx-accent);
+      box-shadow: 7px -4px 0 var(--wzx-accent-2);
+    }
 
-  /* 链接卡片 */
-  .wzx_links {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 2px;
-    background: var(--wzx-border);
-  }
-  .wzx_link {
-    background: var(--wzx-surface);
-    padding: 28px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: background .25s ease;
-    border-left: 3px solid transparent;
-  }
-  .wzx_link:hover {
-    background: #261F38;
-    border-left-color: var(--wzx-accent);
-  }
-  .wzx_link-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: var(--wzx-text);
-  }
-  .wzx_link-desc {
-    font-size: 0.8rem;
-    color: var(--wzx-text-dim);
-  }
-  .wzx_link-filename {
-    font-size: 0.7rem;
-    color: var(--wzx-accent-2);
-    font-family: 'Inter', monospace;
-    margin-top: 6px;
-    letter-spacing: 0.3px;
-  }
+    /* Hero */
+    .wzx_hero { padding: clamp(58px, 10vw, 108px) 0 64px; }
+    .wzx_eyebrow {
+      margin: 0 0 20px; color: var(--wzx-accent); font-size: 13px;
+      font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .wzx_hero h1 {
+      max-width: 760px; font-family: "Playfair Display", Georgia, "Microsoft YaHei", serif;
+      font-size: clamp(40px, 7vw, 76px); line-height: 1.06; letter-spacing: -0.03em;
+    }
+    .wzx_hero h1 em { font-style: italic; color: var(--wzx-accent); font-weight: 400; }
+    .wzx_intro {
+      max-width: 570px; margin: 26px 0 0; color: var(--wzx-text-dim); font-size: 17px; line-height: 1.9;
+    }
 
-  /* Hero 渐入 */
-  .wzx_hero, .wzx_section { opacity: 0; animation: wzx_fade 1s ease .1s forwards; }
-  @keyframes wzx_fade { to { opacity: 1; } }
+    /* 目录标题 */
+    .wzx_section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 18px; border-bottom: 1px solid var(--wzx-border); padding-bottom: 13px; margin-bottom: 20px;
+    }
+    .wzx_section-head h2 { font-size: 22px; }
+    .wzx_section-head p { color: var(--wzx-text-dim); font-size: 13px; }
 
-  @media (max-width: 640px) {
-    .wzx_hero { padding: 56px 24px 48px; }
-    .wzx_hero h1 { font-size: 2.4rem; }
-    .wzx_section { padding: 0 24px 64px; }
-  }
-</style>
+    /* 卡片网格 */
+    .wzx_catalog {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .wzx_module {
+      display: flex; min-height: 230px; flex-direction: column; justify-content: space-between;
+      padding: 24px; border: 1px solid var(--wzx-border); border-radius: 16px;
+      background: rgba(30, 24, 44, 0.78);
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .wzx_module:hover, .wzx_module:focus-within {
+      transform: translateY(-5px);
+      border-color: var(--wzx-accent);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+    }
+    .wzx_module-number { color: var(--wzx-accent); font: 700 15px Georgia, serif; letter-spacing: 0.05em; }
+    .wzx_module h3 { margin: 22px 0 10px; font-size: 19px; }
+    .wzx_module p { color: var(--wzx-text-dim); font-size: 14px; line-height: 1.7; }
+    .wzx_module-link {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+      color: var(--wzx-accent-2); font-size: 14px; font-weight: 700;
+    }
+    .wzx_module-link::after { content: "→"; font-size: 18px; transition: transform 180ms ease; }
+    .wzx_module-link:hover::after { transform: translateX(4px); }
+    .wzx_module-file {
+      margin-top: 8px; font-size: 12px; color: var(--wzx-text-dim);
+      font-family: Consolas, monospace; letter-spacing: 0.03em;
+    }
+
+    /* 折叠提示词 */
+    .wzx_prompt-note {
+      margin-top: 42px; padding: 24px 26px; border-left: 4px solid var(--wzx-accent);
+      background: rgba(30, 24, 44, 0.56); border-radius: 12px;
+    }
+    .wzx_prompt-note summary { cursor: pointer; font-weight: 700; }
+    .wzx_prompt-note p {
+      max-width: 820px; margin: 16px 0 0; color: var(--wzx-text-dim); font-size: 14px; line-height: 1.9;
+    }
+
+    /* 页脚 */
+    .wzx_footer {
+      display: flex; justify-content: space-between; gap: 20px; margin-top: 42px;
+      padding-top: 18px; border-top: 1px solid var(--wzx-border);
+      color: var(--wzx-text-dim); font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .wzx_catalog { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wzx_topbar { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .wzx_catalog { grid-template-columns: 1fr; }
+      .wzx_section-head, .wzx_footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
 </head>
 <body>
+  <div class="wzx_shell">
 
-<header class="wzx_hero">
-  <div class="wzx_hero-meta">wzxczy · Portfolio</div>
-  <h1>课堂 <em>作品集</em></h1>
-  <p class="wzx_hero-desc">高级网页设计课程练习与项目。每次练习都会在此登记入口，作为持续演进的作品集索引。</p>
-</header>
+    <header class="wzx_topbar">
+      <div class="wzx_mark"><span class="wzx_mark-dot" aria-hidden="true"></span>课堂实践档案</div>
+      <div>王治贤 · Advanced Web Design</div>
+    </header>
 
-<!-- 图标库展示 -->
-<section class="wzx_section">
-  <div class="wzx_section-label">Chapter · Icons</div>
-  <h2 class="wzx_section-title">图标库对比</h2>
-  <div class="wzx_links">
-    <a href="iconfont-1.html" class="wzx_link">
-      <div class="wzx_link-title">Font Awesome · 字体图标画廊</div>
-      <div class="wzx_link-desc">使用 CSS + WebFont 方式渲染，展示 Solid / Regular / Brands 三种风格。</div>
-      <div class="wzx_link-filename">iconfont-1.html</div>
-    </a>
-    <a href="inconfont-2.html" class="wzx_link">
-      <div class="wzx_link-title">Lucide · SVG 图标展</div>
-      <div class="wzx_link-desc">纯 SVG + JS 方式，以 24×24 网格和 1.5px 描边的极简语言呈现。</div>
-      <div class="wzx_link-filename">inconfont-2.html</div>
-    </a>
+    <main>
+      <section class="wzx_hero" aria-labelledby="wzx-page-title">
+        <p class="wzx_eyebrow">Classroom Practice / 2026</p>
+        <h1 id="wzx-page-title">高级网页设计<br><em>课堂作品集</em></h1>
+        <p class="wzx_intro">从布局、图标到 JavaScript 与移动端交互，把课堂里的每一个练习整理成可访问、可复用、持续生长的网页作品集。</p>
+      </section>
+
+      <section aria-labelledby="wzx-catalog-title">
+        <div class="wzx_section-head">
+          <h2 id="wzx-catalog-title">课堂目录</h2>
+          <p>当前 30 个练习页面 · 本地 HTML 目录</p>
+        </div>
+
+        <div class="wzx_catalog">
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">01 / LAYOUT</div>
+              <h3>Flex 布局复习</h3>
+              <p>导航栏、三等分、响应式卡片与侧边栏布局案例。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="24002120606王治贤/flex布局复习.html">进入练习</a>
+              <div class="wzx_module-file">flex布局复习.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">02 / ICON</div>
+              <h3>字体图标</h3>
+              <p>本地 iconfont 资源与图标引用示例（demo_index）。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="24002120606王治贤/font/demo_index.html">进入练习</a>
+              <div class="wzx_module-file">font/demo_index.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">03 / SVG</div>
+              <h3>SVG 图标</h3>
+              <p>SVG symbol 方式实现带状态提示的图标导航。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="24002120606王治贤/svg.html">进入练习</a>
+              <div class="wzx_module-file">svg.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">04 / JS</div>
+              <h3>数据类型与运算符</h3>
+              <p>原始类型、引用类型与算术 / 比较 / 逻辑 / 赋值运算符复习。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="dataType.html">进入练习</a>
+              <div class="wzx_module-file">dataType.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">05 / FUNCTION</div>
+              <h3>JavaScript 函数</h3>
+              <p>匿名函数与箭头函数，猜数字小游戏示例。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="10.10.html">进入练习</a>
+              <div class="wzx_module-file">10.10.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">06 / OBJECT</div>
+              <h3>JavaScript 对象</h3>
+              <p>明信片对象：属性与方法，this 指向与年级升级。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="10.9.html">进入练习</a>
+              <div class="wzx_module-file">10.9.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">07 / APPLY</div>
+              <h3>对象方法应用</h3>
+              <p>call / apply / bind 改变 this 指向的对比练习。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="JS_obj_apply.html">进入练习</a>
+              <div class="wzx_module-file">JS_obj_apply.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">08 / TAB</div>
+              <h3>Tab 选项卡</h3>
+              <p>国内 / 省内 / 国际 / 最热新闻分类切换，外部 JS 组件。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="新闻tab.html">进入练习</a>
+              <div class="wzx_module-file">新闻tab.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">09 / TEST</div>
+              <h3>课堂测试 · 股票排行</h3>
+              <p>沪深股票涨跌 Tab 排行，可复用 wzx_ 前缀组件。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="课堂测试1.html">进入练习</a>
+              <div class="wzx_module-file">课堂测试1.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">10 / SWIPER</div>
+              <h3>Swiper 轮播组件</h3>
+              <p>大国重器光影展：最小轮播、圆点箭头、自动播放、多种效果。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="swiper-task.html">进入练习</a>
+              <div class="wzx_module-file">swiper-task.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">11 / TOUCH</div>
+              <h3>移动端手势</h3>
+              <p>touchstart / touchend 滑动切换美食卡片，阈值 + 300ms 冷却。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="mobile-gesture.html">进入练习</a>
+              <div class="wzx_module-file">mobile-gesture.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">12 / ZOOM</div>
+              <h3>图片缩放查看器</h3>
+              <p>双指 1~4 倍捏合、单指拖动回弹、双击 1x / 2x 切换。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="mobile-zoom.html">进入练习</a>
+              <div class="wzx_module-file">mobile-zoom.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">13 / SHAKE</div>
+              <h3>摇一摇抽菜谱</h3>
+              <p>devicemotion 加速度摇一摇随机抽菜，1.5s 冷却与不支持降级。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="mobile-sensor.html">进入练习</a>
+              <div class="wzx_module-file">mobile-sensor.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">14 / FAQ</div>
+              <h3>移动端交互汇总</h3>
+              <p>触摸事件三问三答，滑动 / 缩放 / 摇一摇三个实践页入口。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="移动端交互.html">进入练习</a>
+              <div class="wzx_module-file">移动端交互.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">15 / AI</div>
+              <h3>AI 能力实践截图</h3>
+              <p>在线客服多模型、知识库 RAG、图像识别、语音识别实测记录。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="ai-report.html">进入练习</a>
+              <div class="wzx_module-file">ai-report.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">16 / LLM</div>
+              <h3>魔搭大模型接入指南</h3>
+              <p>领 Key、强制认证、三件套配置与真实报错速查。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="modelscope-guide.html">进入练习</a>
+              <div class="wzx_module-file">modelscope-guide.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">17 / GAME</div>
+              <h3>接球小游戏</h3>
+              <p>鼠标控制挡板接小球，事件驱动 + 碰撞检测。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="catch-the-ball.html">进入练习</a>
+              <div class="wzx_module-file">catch-the-ball.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">18 / BALL</div>
+              <h3>抓小球游戏（一）</h3>
+              <p>call / apply 借用计分方法的点击抓球练习。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="10.16小球.html">进入练习</a>
+              <div class="wzx_module-file">10.16小球.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">19 / BALL2</div>
+              <h3>抓小球游戏（二）</h3>
+              <p>bind 预先绑定 this 的抓球游戏另一版本。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="function_apply.html">进入练习</a>
+              <div class="wzx_module-file">function_apply.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">20 / EVENT</div>
+              <h3>事件冒泡与捕获</h3>
+              <p>父子元素在冒泡与捕获阶段的触发顺序演示。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="event005.html">进入练习</a>
+              <div class="wzx_module-file">event005.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">21 / OBJFN</div>
+              <h3>对象与函数练习</h3>
+              <p>JS 内部对象：Math / Date / Array 常用方法复习。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="10.10.2.html">进入练习</a>
+              <div class="wzx_module-file">10.10.2.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">22 / FA</div>
+              <h3>铸字 · Font Awesome</h3>
+              <p>字·线图标工坊：本地字体图标 Solid / Regular / Brands 应用。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="iconfont-1.html">进入练习</a>
+              <div class="wzx_module-file">iconfont-1.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">23 / LUCIDE</div>
+              <h3>勾线 · Lucide 图标</h3>
+              <p>Lucide 矢量图标（stroke 描边风格）应用。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="inconfont-2.html">进入练习</a>
+              <div class="wzx_module-file">inconfont-2.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">24 / NAV-FA</div>
+              <h3>掌上铸字 · 底部导航</h3>
+              <p>字体图标驱动的移动端底部导航，徽章 / 红点 / 凸起按钮。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="iconfont-3.html">进入练习</a>
+              <div class="wzx_module-file">iconfont-3.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">25 / NAV-SVG</div>
+              <h3>掌上勾线 · SVG 导航</h3>
+              <p>SVG 图标驱动的移动端底部导航。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="iconfont-4.html">进入练习</a>
+              <div class="wzx_module-file">iconfont-4.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">26 / PANEL1</div>
+              <h3>成绩分析面板 · 等级一</h3>
+              <p>学生成绩表格渲染起始模板，按 TODO 注释补全。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="starter-level1.html">进入练习</a>
+              <div class="wzx_module-file">starter-level1.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">27 / PANEL2</div>
+              <h3>成绩分析面板 · 等级二</h3>
+              <p>在等级一基础上统计平均 / 最高 / 最低分模板。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="starter-level2.html">进入练习</a>
+              <div class="wzx_module-file">starter-level2.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">28 / POEM</div>
+              <h3>诗词卡片 · 上图下文</h3>
+              <p>读取本地 Node 服务诗词数据，上图下文卡片流展示。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="诗词展示.html">进入练习</a>
+              <div class="wzx_module-file">诗词展示.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">29 / LOG</div>
+              <h3>提示词记录</h3>
+              <p>本项目全部开发提示词的网页阅读版。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="wzx_prompt.html">进入练习</a>
+              <div class="wzx_module-file">wzx_prompt.html</div>
+            </div>
+          </article>
+
+          <article class="wzx_module">
+            <div>
+              <div class="wzx_module-number">+ / SWIPER</div>
+              <h3>Swiper cube 3D 演示</h3>
+              <p>cube 立方体效果 + 无缝循环 + 自动轮播 + 圆点分页。</p>
+            </div>
+            <div>
+              <a class="wzx_module-link" href="swiper-cube-demo.html">进入练习</a>
+              <div class="wzx_module-file">swiper-cube-demo.html</div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <details class="wzx_prompt-note">
+        <summary>本页创建提示词</summary>
+        <p>参考 yinqinghua.github.io/yinqinghua605 目录页，把 wzx606 作品集 index.html 中缺少的练习入口与页面结构补齐；本地已存在的页面全部登记进目录，并补建缺失的 JS 基础、小游戏、事件、成绩面板、诗词、提示词记录等练习页面；保留原有暗色主题与 wzx_ 前缀命名。</p>
+      </details>
+    </main>
+
+    <footer class="wzx_footer">
+      <span>王治贤《高级网页设计》</span>
+      <span>本地原生实现 · 持续更新</span>
+    </footer>
   </div>
-</section>
-
-<!-- 底部导航练习 -->
-<section class="wzx_section">
-  <div class="wzx_section-label">Chapter · Mobile</div>
-  <h2 class="wzx_section-title">移动端底部导航</h2>
-  <div class="wzx_links">
-    <a href="iconfont-3.html" class="wzx_link">
-      <div class="wzx_link-title">iconfont · 字体图标底部导航</div>
-      <div class="wzx_link-desc">移动端固定底部 4 项导航，含数字徽章与红点提示，中间凸起按钮。</div>
-      <div class="wzx_link-filename">iconfont-3.html</div>
-    </a>
-    <a href="iconfont-4.html" class="wzx_link">
-      <div class="wzx_link-title">iconfont · SVG 底部导航</div>
-      <div class="wzx_link-desc">同图标库的 SVG symbol 方式实现，视觉与交互一致，渲染机制不同。</div>
-      <div class="wzx_link-filename">iconfont-4.html</div>
-    </a>
-  </div>
-</section>
-
-<!-- 课堂练习 -->
-<section class="wzx_section">
-  <div class="wzx_section-label">Chapter · Exercises</div>
-  <h2 class="wzx_section-title">课堂练习</h2>
-  <div class="wzx_links">
-    <a href="10.9.html" class="wzx_link">
-      <div class="wzx_link-title">10 月 9 日练习</div>
-      <div class="wzx_link-desc">课堂示例页面</div>
-      <div class="wzx_link-filename">10.9.html</div>
-    </a>
-    <a href="10.10.html" class="wzx_link">
-      <div class="wzx_link-title">10 月 10 日练习</div>
-      <div class="wzx_link-desc">课堂示例页面</div>
-      <div class="wzx_link-filename">10.10.html</div>
-    </a>
-    <a href="10.10.2.html" class="wzx_link">
-      <div class="wzx_link-title">10 月 10 日练习（二）</div>
-      <div class="wzx_link-desc">课堂示例页面</div>
-      <div class="wzx_link-filename">10.10.2.html</div>
-    </a>
-    <a href="10..14.html" class="wzx_link">
-      <div class="wzx_link-title">10 月 14 日练习</div>
-      <div class="wzx_link-desc">课堂示例页面</div>
-      <div class="wzx_link-filename">10..14.html</div>
-    </a>
-    <a href="10.16.html" class="wzx_link">
-      <div class="wzx_link-title">10 月 16 日练习</div>
-      <div class="wzx_link-desc">课堂示例页面</div>
-      <div class="wzx_link-filename">10.16.html</div>
-    </a>
-  </div>
-</section>
-
-<!-- 课堂测试 -->
-<section class="wzx_section">
-  <div class="wzx_section-label">Chapter · Tests</div>
-  <h2 class="wzx_section-title">课堂测试</h2>
-  <div class="wzx_links">
-    <a href="课堂测试1.html" class="wzx_link">
-      <div class="wzx_link-title">课堂测试 1 · 股票涨跌排行</div>
-      <div class="wzx_link-desc">沪深股票涨跌 Tab 选项卡，可复用 JS 组件（wzx_ 前缀规范）。</div>
-      <div class="wzx_link-filename">课堂测试1.html</div>
-    </a>
-  </div>
-</section>
-
-<!-- Swiper 轮播组件任务 -->
-<section class="wzx_section">
-  <div class="wzx_section-label">Chapter · Components</div>
-  <h2 class="wzx_section-title">Swiper 轮播组件任务</h2>
-  <div class="wzx_links">
-    <a href="swiper-task.html" class="wzx_link">
-      <div class="wzx_link-title">大国重器光影展 · 课堂操作任务</div>
-      <div class="wzx_link-desc">救活 4 个 Swiper 轮播：最小轮播、圆点箭头、自动播放、六种效果切换。</div>
-      <div class="wzx_link-filename">swiper-task.html</div>
-    </a>
-  </div>
-</section>
-
-<!-- 移动端交互：手势 / 缩放 / 传感器 汇总页 -->
-<section class="wzx_section">
-  <div class="wzx_section-label">Chapter · Touch &amp; Sensor</div>
-  <h2 class="wzx_section-title">移动端交互体验</h2>
-  <div class="wzx_links">
-    <a href="移动端交互.html" class="wzx_link">
-      <div class="wzx_link-title">移动端交互 · 三合一演示</div>
-      <div class="wzx_link-desc">汇总页内嵌三个演示：手势滑动美食卡片、双指缩放图片查看器、摇一摇抽今日菜谱，可在框内直接操作。</div>
-      <div class="wzx_link-filename">移动端交互.html</div>
-    </a>
-  </div>
-</section>
-
-<!-- AI 能力实践测试报告 -->
-<section class="wzx_section">
-  <div class="wzx_section-label">Chapter · AI Report</div>
-  <h2 class="wzx_section-title">AI 能力实践测试报告</h2>
-  <div class="wzx_links">
-    <a href="ai-report.html" class="wzx_link">
-      <div class="wzx_link-title">AI 能力实践 · 测试截图记录</div>
-      <div class="wzx_link-desc">拾光集市项目四项 AI 能力实测：在线客服多模型切换、知识库 RAG 问答、图像识别、语音识别，共 7 张测试截图。</div>
-      <div class="wzx_link-filename">ai-report.html</div>
-    </a>
-  </div>
-</section>
-
 </body>
 </html>

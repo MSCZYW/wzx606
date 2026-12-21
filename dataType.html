@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  姓名：王治贤 | 学号：24002120606
+  时间：2026-12-21 | 大模型：Trae AI
+  功能名称：JavaScript 数据类型与运算符复习（原始类型 / 引用类型 / 常用运算符）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据类型与运算符</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #14101C; color: #F2EADF; line-height: 1.8;
+      padding: 40px 20px;
+    }
+    .wzx_wrap { max-width: 860px; margin: 0 auto; }
+    .wzx_title { font-size: 28px; margin-bottom: 8px; color: #F5D000; }
+    .wzx_desc { color: #8A84A0; margin-bottom: 28px; }
+    .wzx_card {
+      background: #1E182C; border: 1px solid #2E2645; border-left: 3px solid #F5D000;
+      border-radius: 12px; padding: 22px 24px; margin-bottom: 20px;
+    }
+    .wzx_card h2 { font-size: 18px; margin-bottom: 12px; }
+    .wzx_list { list-style: disc inside; color: #B8B2CC; font-size: 15px; }
+    .wzx_list li { padding: 3px 0; }
+    .wzx_demo {
+      margin-top: 14px; padding: 14px 16px; border-radius: 8px;
+      background: #16121F; color: #00E5B0; font-family: Consolas, monospace; font-size: 14px;
+      white-space: pre-wrap;
+    }
+    .wzx_btn {
+      margin-top: 14px; padding: 9px 22px; border: none; border-radius: 20px;
+      background: linear-gradient(135deg, #F5D000, #F0A500); color: #14101C;
+      font-weight: 700; cursor: pointer;
+    }
+    .wzx_back { display: inline-block; margin-top: 26px; color: #5B8CFF; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wzx_wrap">
+    <h1 class="wzx_title">JS 数据类型与运算符</h1>
+    <p class="wzx_desc">复习 JavaScript 原始类型、引用类型，以及算术 / 比较 / 逻辑 / 赋值运算符。</p>
+
+    <section class="wzx_card">
+      <h2>一、原始类型（Primitive）</h2>
+      <ul class="wzx_list">
+        <li>string 字符串、number 数字、boolean 布尔值</li>
+        <li>undefined 未定义、null 空值、symbol 符号、bigint 大整数</li>
+      </ul>
+      <div class="wzx_demo" id="wzx_type_out">点击下方按钮，在控制台与本页查看类型结果…</div>
+      <button class="wzx_btn" onclick="wzx_checkTypes()">运行类型检测</button>
+    </section>
+
+    <section class="wzx_card">
+      <h2>二、引用类型</h2>
+      <ul class="wzx_list">
+        <li>object 对象、array 数组、function 函数、Date、RegExp 等</li>
+        <li>引用类型存的是地址，赋值传递的是引用而非副本</li>
+      </ul>
+    </section>
+
+    <section class="wzx_card">
+      <h2>三、常用运算符</h2>
+      <ul class="wzx_list">
+        <li>算术：+ - * / % ；赋值：= += -= *= /=</li>
+        <li>比较：== 与 ===（严格相等）、!= 、&gt; &lt; &gt;= &lt;=</li>
+        <li>逻辑：&amp;&amp; 且、|| 或、! 非；三元：条件 ? A : B</li>
+      </ul>
+      <div class="wzx_demo" id="wzx_op_out"></div>
+      <button class="wzx_btn" onclick="wzx_checkOps()">运行运算符示例</button>
+    </section>
+
+    <a class="wzx_back" href="index.html">← 返回目录</a>
+  </div>
+
+  <script>
+    function wzx_checkTypes() {
+      var data = {
+        str: "你好", num: 2026, flag: true, empty: null, nope: undefined,
+        arr: [1, 2, 3], obj: { name: "王治贤" }
+      };
+      var lines = [
+        "typeof str  -> " + typeof data.str,
+        "typeof num  -> " + typeof data.num,
+        "typeof flag -> " + typeof data.flag,
+        "typeof empty-> " + typeof data.empty,
+        "typeof arr  -> " + typeof data.arr,
+        "Array.isArray(obj.arr) 仅作演示"
+      ];
+      document.getElementById("wzx_type_out").textContent = lines.join("\n");
+      console.log(lines.join("\n"));
+    }
+    function wzx_checkOps() {
+      var a = 10, b = 3;
+      var lines = [
+        "a + b = " + (a + b), "a % b = " + (a % b),
+        "a == '10' -> " + (a == "10"), "a === '10' -> " + (a === "10"),
+        "(a > 5 && b < 5) -> " + (a > 5 && b < 5),
+        "a > 5 ? '大于5' : '不大于5' -> " + (a > 5 ? "大于5" : "不大于5")
+      ];
+      document.getElementById("wzx_op_out").textContent = lines.join("\n");
+      console.log(lines.join("\n"));
+    }
+  </script>
+</body>
+</html>

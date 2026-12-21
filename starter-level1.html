@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  姓名：王治贤 | 学号：24002120606
+  时间：2026-12-21 | 大模型：Trae AI
+  功能名称：成绩分析面板 · 等级一（起始模板，按 TODO 注释补全）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>成绩分析面板 · 等级一</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #14101C; color: #F2EADF; line-height: 1.8; padding: 40px 20px;
+    }
+    .wzx_wrap { max-width: 860px; margin: 0 auto; }
+    .wzx_title { font-size: 26px; color: #F5D000; margin-bottom: 6px; }
+    .wzx_desc { color: #8A84A0; margin-bottom: 22px; }
+    .wzx_panel {
+      background: #1E182C; border: 1px solid #2E2645; border-left: 3px solid #F5D000;
+      border-radius: 12px; padding: 24px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 14px; text-align: center; border-bottom: 1px solid #2E2645; }
+    th { color: #8A84A0; font-weight: 600; }
+    .wzx_todo { color: #F5D000; }
+    .wzx_back { display: inline-block; margin-top: 22px; color: #5B8CFF; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wzx_wrap">
+    <h1 class="wzx_title">成绩分析面板 · 等级一</h1>
+    <p class="wzx_desc">起始模板：把给定学生成绩渲染成表格，标记 TODO 处按注释补全。</p>
+
+    <div class="wzx_panel">
+      <table>
+        <thead>
+          <tr><th>姓名</th><th>语文</th><th>数学</th><th>英语</th><th>总分</th></tr>
+        </thead>
+        <tbody id="wzx_tbody"></tbody>
+      </table>
+    </div>
+
+    <a class="wzx_back" href="index.html">← 返回目录</a>
+  </div>
+
+  <script>
+    // 给定成绩数据
+    var wzx_students = [
+      { name: "张三", chinese: 82, math: 90, english: 76 },
+      { name: "李四", chinese: 75, math: 88, english: 92 },
+      { name: "王五", chinese: 90, math: 79, english: 85 }
+    ];
+
+    var tbody = document.getElementById("wzx_tbody");
+    wzx_students.forEach(function (s) {
+      // TODO(等级一)：计算每个学生的总分 chinese + math + english
+      var total = s.chinese + s.math + s.english;
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + s.name + "</td><td>" + s.chinese + "</td><td>" + s.math +
+        "</td><td>" + s.english + "</td><td class='wzx_todo'>" + total + "</td>";
+      tbody.appendChild(tr);
+    });
+  </script>
+</body>
+</html>

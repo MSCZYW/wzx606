@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  姓名：王治贤 | 学号：24002120606
+  时间：2026-12-21 | 大模型：Trae AI
+  功能名称：接球小游戏（鼠标控制挡板 + 碰撞检测，事件驱动）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>接球小游戏</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #14101C; color: #F2EADF; line-height: 1.8; padding: 40px 20px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .wzx_title { font-size: 26px; color: #F5D000; margin-bottom: 6px; }
+    .wzx_desc { color: #8A84A0; margin-bottom: 18px; }
+    .wzx_score { font-size: 16px; margin-bottom: 12px; color: #00E5B0; }
+    #wzx_canvas {
+      background: #1E182C; border: 1px solid #2E2645; border-radius: 12px;
+      cursor: none; max-width: 100%;
+    }
+    .wzx_btn {
+      margin-top: 16px; padding: 9px 22px; border: none; border-radius: 20px;
+      background: linear-gradient(135deg, #F5D000, #F0A500); color: #14101C; font-weight: 700; cursor: pointer;
+    }
+    .wzx_back { margin-top: 18px; color: #5B8CFF; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1 class="wzx_title">接球小游戏</h1>
+  <p class="wzx_desc">移动鼠标控制底部挡板，接住下落的小球；漏掉一颗扣一条命。</p>
+  <div class="wzx_score">得分：<span id="wzx_score">0</span> ｜ 生命：<span id="wzx_life">3</span></div>
+  <canvas id="wzx_canvas" width="640" height="420"></canvas>
+  <button class="wzx_btn" onclick="wzx_reset()">重新开始</button>
+  <a class="wzx_back" href="index.html">← 返回目录</a>
+
+  <script>
+    var wzx_canvas = document.getElementById("wzx_canvas");
+    var wzx_ctx = wzx_canvas.getContext("2d");
+    var wzx_paddle = { w: 110, h: 14, x: 260, y: 400 };
+    var wzx_ball = { x: 120, y: 0, r: 10, dx: 2, dy: 3 };
+    var wzx_score = 0, wzx_life = 3, wzx_running = true;
+
+    wzx_canvas.addEventListener("mousemove", function (e) {
+      var rect = wzx_canvas.getBoundingClientRect();
+      var scale = wzx_canvas.width / rect.width;
+      wzx_paddle.x = (e.clientX - rect.left) * scale - wzx_paddle.w / 2;
+      if (wzx_paddle.x < 0) wzx_paddle.x = 0;
+      if (wzx_paddle.x > wzx_canvas.width - wzx_paddle.w)
+        wzx_paddle.x = wzx_canvas.width - wzx_paddle.w;
+    });
+
+    function wzx_reset() {
+      wzx_score = 0; wzx_life = 3; wzx_running = true;
+      wzx_ball.x = 120; wzx_ball.y = 0; wzx_ball.dy = 3;
+      document.getElementById("wzx_score").textContent = wzx_score;
+      document.getElementById("wzx_life").textContent = wzx_life;
+    }
+
+    function wzx_drop() {
+      wzx_ball.x = Math.random() * (wzx_canvas.width - 40) + 20;
+      wzx_ball.y = 0;
+      wzx_ball.dy = 2.5 + Math.random() * 1.5;
+    }
+
+    function wzx_loop() {
+      wzx_ctx.clearRect(0, 0, wzx_canvas.width, wzx_canvas.height);
+
+      if (wzx_running) {
+        wzx_ball.y += wzx_ball.dy;
+        wzx_ball.x += wzx_ball.dx;
+        if (wzx_ball.x < wzx_ball.r || wzx_ball.x > wzx_canvas.width - wzx_ball.r) wzx_ball.dx *= -1;
+
+        // 碰撞检测：球落到挡板高度且水平落在挡板范围内
+        var caught = wzx_ball.y + wzx_ball.r >= wzx_paddle.y &&
+          wzx_ball.y + wzx_ball.r <= wzx_paddle.y + wzx_paddle.h &&
+          wzx_ball.x >= wzx_paddle.x && wzx_ball.x <= wzx_paddle.x + wzx_paddle.w;
+        if (caught) {
+          wzx_score++;
+          document.getElementById("wzx_score").textContent = wzx_score;
+          wzx_drop();
+        } else if (wzx_ball.y > wzx_canvas.height) {
+          wzx_life--;
+          document.getElementById("wzx_life").textContent = wzx_life;
+          if (wzx_life <= 0) { wzx_running = false; } else { wzx_drop(); }
+        }
+      }
+
+      // 画挡板
+      wzx_ctx.fillStyle = "#F5D000";
+      wzx_ctx.fillRect(wzx_paddle.x, wzx_paddle.y, wzx_paddle.w, wzx_paddle.h);
+      // 画球
+      wzx_ctx.beginPath();
+      wzx_ctx.arc(wzx_ball.x, wzx_ball.y, wzx_ball.r, 0, Math.PI * 2);
+      wzx_ctx.fillStyle = "#00E5B0";
+      wzx_ctx.fill();
+
+      if (!wzx_running) {
+        wzx_ctx.fillStyle = "#F2EADF";
+        wzx_ctx.font = "24px Microsoft YaHei";
+        wzx_ctx.textAlign = "center";
+        wzx_ctx.fillText("游戏结束 · 得分 " + wzx_score, wzx_canvas.width / 2, wzx_canvas.height / 2);
+      }
+      requestAnimationFrame(wzx_loop);
+    }
+    wzx_loop();
+  </script>
+</body>
+</html>
